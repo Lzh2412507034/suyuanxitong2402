@@ -1,0 +1,23 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.log
+npm-debug.log*
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 运行期生成的账本、密钥与上传文件
+blockchain/data/*.json
+blockchain/keys/*.json
+backend/data/*.json
+backend/keys/*.json
+backend/uploads/*
+!backend/uploads/.gitkeep
+!blockchain/data/.gitkeep
+!blockchain/keys/.gitkeep
+!backend/data/.gitkeep
+!backend/keys/.gitkeep
