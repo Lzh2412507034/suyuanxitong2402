@@ -4,6 +4,9 @@ dist/
 *.log
 npm-debug.log*
 
+# 本地调试与截图脚本目录（不入库）
+logs/
+
 # 编辑器与系统文件
 .vscode/
 .idea/
@@ -11,13 +14,13 @@ npm-debug.log*
 Thumbs.db
 
 # 运行期生成的账本、密钥与上传文件
-blockchain/data/*.json
-blockchain/keys/*.json
+contracts/data/*.json
+contracts/keys/*.json
 backend/data/*.json
 backend/keys/*.json
 backend/uploads/*
 !backend/uploads/.gitkeep
-!blockchain/data/.gitkeep
-!blockchain/keys/.gitkeep
+!contracts/data/.gitkeep
+!contracts/keys/.gitkeep
 !backend/data/.gitkeep
 !backend/keys/.gitkeep

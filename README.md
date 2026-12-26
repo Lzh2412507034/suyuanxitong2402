@@ -1,12 +1,13 @@
 # 自贸港跨境商品溯源与存证系统（suyuanxitong2402）
 
-基于自研区块链的跨境商品溯源与存证全栈项目，包含三个子项目：
+基于自研区块链的跨境商品溯源与存证全栈项目，按课程要求划分为四个目录：
 
 | 目录 | 说明 | 默认端口 |
 | --- | --- | --- |
-| `blockchain/` | 自研区块链节点：P2P TCP 网络、工作量证明、本地账本持久化、节点 HTTP API | P2P 2727/2728/2729，API 3001/3002/3003 |
+| `contracts/` | 区块链端：自研联盟链节点，P2P TCP 网络、工作量证明、本地账本持久化、节点 HTTP API | P2P 2727/2728/2729，API 3001/3002/3003 |
 | `backend/` | 业务后端：节点巡检、商品档案、Ed25519 角色签名、流转事件路由上链、电子单证存证与验真 | 4000 |
-| `frontend/` | Vue 3 + Element Plus 管理端：联盟链节点监控、跨境流转与存证、扫码溯源与验真 | 5173 |
+| `frontend/` | 前端：Vue 3 + Element Plus 校园管理端，节点监控、跨境流转与存证、扫码溯源与验真 | 5173 |
+| `wendang/` | 报告：实验报告、AI 协同项目实践考核报告 | — |
 
 ## 一、环境要求
 
@@ -20,7 +21,7 @@
 打开 3 个终端，依次执行（先启动海外供应商，再启动物流仓与海关）：
 
 ```bash
-cd blockchain
+cd contracts
 npm install
 
 # 终端 1：海外供应商（P2P 2727 / API 3001）
@@ -33,12 +34,12 @@ npm run node:wuliu
 npm run node:haiguan
 ```
 
-> 首次启动会在 `blockchain/data/` 生成 `chain-2727.json`、`chain-2728.json`、`chain-2729.json` 三个本地账本文件。
+> 首次启动会在 `contracts/data/` 生成 `chain-2727.json`、`chain-2728.json`、`chain-2729.json` 三个本地账本文件。
 
 交互式命令行上链演示（可选）：
 
 ```bash
-cd blockchain
+cd contracts
 npm run shuru
 ```
 
@@ -53,7 +54,7 @@ npm run start
 ```
 
 后端启动成功后会输出：`业务后端已启动: http://127.0.0.1:4000`。
-首次启动会自动在 `backend/keys/` 生成 3 个角色的 Ed25519 密钥对，并同步公钥白名单到 `blockchain/keys/gongyaoBaimingdan.json`。
+首次启动会自动在 `backend/keys/` 生成 3 个角色的 Ed25519 密钥对，并同步公钥白名单到 `contracts/keys/gongyaoBaimingdan.json`。
 
 后端接口冒烟测试（可选，需先启动 3 个链节点）：
 
@@ -113,11 +114,27 @@ npm run dev
 | GET | `/api/danzheng/xiazai/:danzhengBianhao` | 下载单证原件 |
 | POST | `/api/danzheng/heyan` | 上传原件进行指纹验真 |
 
-## 五、目录结构
+## 五、演示数据
+
+| 项目 | 值 |
+| --- | --- |
+| 商品 | 澳洲进口 A2 成人奶粉（900g/罐，批次 AU20261201） |
+| 溯源码 | `FTP-2026-0001` |
+| 单证 | 澳洲原产地证明.pdf、国际海运提单.pdf |
+| 链上记录 | 7 条流转事件，区块 #1~#7，链高 8，三节点账本一致 |
+
+## 六、交付文档
+
+`wendang/` 目录下为本课程要求的两份报告：
+
+- `实验报告-区块链技术与设计-2402-赖振华.docx`
+- `ai协同项目实践考核报告-区块链技术与设计-2402-赖振华.docx`
+
+## 七、目录结构
 
 ```text
 suyuanxitong2402/
-├── blockchain/                 # 区块链节点端
+├── contracts/                  # 区块链端（自研联盟链）
 │   ├── Block.js                # 区块数据结构与创世区块
 │   ├── Blockchain.js           # 区块链核心：PoW 挖矿、整链校验、账本持久化
 │   ├── P2p.js                  # P2P TCP 网络与区块同步
@@ -134,11 +151,12 @@ suyuanxitong2402/
 │   ├── index.js
 │   ├── ceshiBackend.js         # 联调冒烟测试脚本
 │   └── package.json
-├── frontend/                   # Vue 3 管理端
+├── frontend/                   # 前端（Vue 3）
 │   ├── src/api/                # 后端接口封装
 │   ├── src/gongju/             # 格式化与状态工具
 │   ├── src/components/         # 侧边栏、节点卡片、区块浏览器
 │   ├── src/pages/              # 节点监控、流转存证、溯源验真页面
 │   └── package.json
+├── wendang/                    # 实验报告与 AI 协同实践报告
 └── README.md
 ```
